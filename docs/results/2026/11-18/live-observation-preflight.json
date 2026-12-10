@@ -1,0 +1,44 @@
+{
+  "schema": "gen-3660-phone-realtime-observation-preflight-v1",
+  "date": "2026-11-18",
+  "model": "gpt-realtime-2.1-mini",
+  "sourceSha256": {
+    "src/trajectory.mjs": "5790226c8a0a0be13194889812130d9ae652b93544c7c7908204a1ec0750212d",
+    "src/transports.mjs": "dade37ba9c1426ca970cdc8a26d9400a1aeeb9b91e1954d047b8ad8e670a9e6b"
+  },
+  "fixtureSha256": {
+    "fixture.mjs": "8fec5368e90afee6844728c4098bccc8b50dae5935262d0bbd66c0018474b517",
+    "harness.js": "707151b566a46fbf1d4a57d123be01d35eaddd74baf9192e11b5c1f727a20bcb",
+    "template.html": "9eee2b3d7a6f4f7e01bf60c7536437006964339017b30fd51bb31ca26bc20631",
+    "ready.html": "2db5ad98b4b98e07c62bb37cdc6a08a1ecf3e55bdbdb16d2a7d575b2f42c30e5"
+  },
+  "node": {
+    "error": "ENOTFOUND",
+    "sessionCreated": false,
+    "providerResponses": 0
+  },
+  "ephemeralMint": {
+    "attempts": 3,
+    "curlExitCode": 6,
+    "httpStatus": null,
+    "escalatedRequest": "Rejected by managed approval policy before execution",
+    "issuedKeys": 0,
+    "requestedTtlSeconds": 120
+  },
+  "safari": {
+    "credentialFreeFixtureReady": true,
+    "providerConnectionOpened": false,
+    "fixtureTabClosed": true
+  },
+  "telephony": {
+    "configPresent": false,
+    "callsPlaced": 0
+  },
+  "storage": {
+    "freeGiB": 14.4,
+    "requiredGiB": 34.0,
+    "scratchBytesBeforeRemoval": 56984,
+    "standingException": "../lab/docs/runbooks/lab-storage-exceptions.md",
+    "scratchAndPrivateRequestConfigRemoved": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "phone-qa-full-final-transcript-verification-v1",
+  "scope": "Actual phone QA request handler and signed relay against scripted peers. Chrome used the real UI on loopback.",
+  "runtime": "Node 26.8.2",
+  "packageChecks": {
+    "command": "node --test",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline": {
+    "lateDisallowedPhraseWasOutsidePreview": true,
+    "replayPassedDespiteCorrection": true
+  },
+  "verified": {
+    "previewCharacterLimit": 2000,
+    "lateCorrectionFailedAtTurn": 1,
+    "requiredPhrasesPastPreviewCanPass": true,
+    "matchedRequiredAndDisallowedEvidenceReturned": true,
+    "finalTranscriptScoringUsedFullReply": true,
+    "replayUsedDiscoveryModel": false
+  },
+  "nativeVerification": {
+    "browser": "157.0.8103.79",
+    "sandbox": true,
+    "transport": "Loopback HTTP and WebSocket with scripted provider peers",
+    "consentRejectedBeforeCreate": true,
+    "unapprovedNumberRejectedBeforeCreate": true,
+    "discoveriesPassed": 3,
+    "unscoredObservations": 2,
+    "refinedStoredAndDiscarded": true,
+    "replayPassed": true,
+    "contradictionFailedAtTurn": 1,
+    "lateContradictionShownBeyondTranscriptPreview": true,
+    "busyBeforeRelay": true,
+    "replayRealtimeSessions": 0,
+    "uncertainCreationStoppedRun": true,
+    "retryRejectedBeforeCreate": true,
+    "holdSurvivedServerRestart": true,
+    "suiteEditingAvailableAfterStop": true,
+    "simulatedCalls": 7,
+    "cleanRelayClosures": 5,
+    "openWebSockets": 0,
+    "relayConnections": 5,
+    "peakRelays": 3,
+    "realtimeSessions": 3,
+    "decisions": 5,
+    "busyLookups": 1,
+    "scratchRemoved": true
+  },
+  "liveProviderRequests": 0,
+  "realCalls": 0,
+  "sourceSha256": {
+    "src/trajectory.mjs": "ebcf78f056d5d95eec3b855eec9f629c3d8bb0dcf0a431919ee0a8d0ded796d0",
+    "src/transports.mjs": "fb9c71c0ac2c1702794c0b42f824a731b6cc7df832848a163e2c36233019ba89",
+    "web/app.js": "e983d1791d1e6186fb1be9b9e7b2edcf3ae4c0d4643855f41e9246ae6fb3b246",
+    "test/app.test.mjs": "fddb15ea2a9f0e17ef86e1fa6d9ae93a3b41f4066ef5001d9f942afabc3f6149",
+    "scripts/verify-native.mjs": "26a1db54d0b6e1d916d7e098aeed61b2afeddf28d48ccb8383d4b997e7172d51"
+  },
+  "storage": {
+    "freeGiBBeforeChecks": 15.2,
+    "requiredGiBIncludingReserve": 31,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  },
+  "remainingVerification": "A consented approved destination through live Twilio and the current Realtime transport."
+}

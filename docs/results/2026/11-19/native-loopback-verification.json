@@ -1,0 +1,42 @@
+{
+  "schema": "gen-3660-phone-qa-native-loopback-v1",
+  "scope": "The Phone QA UI and HTTP handlers in sandboxed Chrome. The signed Conversation Relay and scripted Realtime peers used loopback WebSockets. The Twilio REST call was intercepted in process.",
+  "nodeVersion": "26.8.2",
+  "packageTestsPassed": 25,
+  "nativeVerification": {
+    "browser": "157.0.8103.79",
+    "sandbox": true,
+    "transport": "Loopback HTTP and WebSocket with scripted provider peers",
+    "consentRejectedBeforeCreate": true,
+    "unapprovedNumberRejectedBeforeCreate": true,
+    "discoveriesPassed": 3,
+    "unscoredObservations": 2,
+    "refinedStoredAndDiscarded": true,
+    "replayPassed": true,
+    "contradictionFailedAtTurn": 1,
+    "busyBeforeRelay": true,
+    "replayRealtimeSessions": 0,
+    "simulatedCalls": 6,
+    "cleanRelayClosures": 5,
+    "openWebSockets": 0,
+    "relayConnections": 5,
+    "peakRelays": 3,
+    "realtimeSessions": 3,
+    "decisions": 5,
+    "busyLookups": 1,
+    "scratchRemoved": true
+  },
+  "sourceSha256": {
+    "scripts/verify-native.mjs": "593780b012eade2110c090d5f0d0410d28dd98771c856c8445dde88d9c7d9f4d",
+    "src/app.mjs": "74275dceb9f5fc0026aa357d65aeb56508feeee3de22b3e9b15c5a257df92873",
+    "src/telephony.mjs": "44f248c5c70e684057913e281e6d9382a1ccddc853deeb411b5af630181f3802",
+    "src/transports.mjs": "85fa7728a1883a56f3e89af1b554dc9b191acd057a725b422fc503c32cd59ab1",
+    "src/trajectory.mjs": "5aa364e49dfe55ced785faf5792e9f9bdaa365464e658c0150c8ee929df84a35",
+    "web/index.html": "4ac26b58f93227392c4ea9308461558d8b9b766d3db51a5624f880c09b19795a",
+    "web/app.js": "4c19f7672040fea32a79140a9f353e509d2c92da8fc8bd89f684efd3f357f1ca",
+    "package-lock.json": "9cf94b80fef532957c43661062933076ee81a5181cc4a59eeae513a72bf92299"
+  },
+  "externalProviderRequests": 0,
+  "liveCallsPlaced": 0,
+  "pending": ["Approved destination reached through Twilio over a TLS relay", "Live Realtime discovery using the current Node transport"]
+}

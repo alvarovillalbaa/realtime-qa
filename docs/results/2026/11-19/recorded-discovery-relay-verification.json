@@ -1,0 +1,57 @@
+{
+  "schema": "phone-qa-recorded-discovery-replay-v1",
+  "scope": "Current Phone QA HTTP handler, REST stub, actual signed loopback relay socket and scripted Realtime peer.",
+  "replayBoundary": "The original failed lanes retain exact tool argument strings. The successful decisions were reconstructed from recorded spoken questions, expected phrases and finish flags. A fixture opening observation was added for the current protocol.",
+  "packageChecks": {
+    "command": "node --test",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "twoRunsByteIdentical": true,
+  "archivedInputs": {
+    "../lab/docs/results/2026/11-18/gen-3660-realtime-tool-discovery.json": "503d6caede66474ba5b1f8940acaba282c8b5dbb00fb4b94540e0c476d733a9b",
+    "docs/results/2026/11-18/phone-job-verification.json": "ed492c80c13d8028122a90f0bb78324f32ce0183cd90894149a1e93ca3d0914c"
+  },
+  "originalFailedDecisionArgumentsUsed": 10,
+  "projectedSuccessfulDecisionsUsed": 3,
+  "historicProposedQuestionsSpoken": 0,
+  "historicDraftsCreated": 0,
+  "historicArchivesExhausted": 3,
+  "historicFeedback": {
+    "expected-phrase-in-question": 8,
+    "invalid-turn": 1,
+    "check-required": 1
+  },
+  "positiveContextLengths": [
+    1,
+    2,
+    3
+  ],
+  "archivedPositiveContextLengths": [
+    0,
+    1,
+    2
+  ],
+  "archivedScoredTurnsReproduced": 2,
+  "storedReplayPassed": true,
+  "mismatchFailedAtTurn": 3,
+  "replayProviderSessions": 0,
+  "simulatedCalls": 6,
+  "providerNetworkRequests": 0,
+  "realCalls": 0,
+  "scratchRemoved": true,
+  "sourceSha256": {
+    "scripts/verify-recorded-discovery.mjs": "b4f6c4f5654b0696e4c7c51c453306b3e587a95454769c5eda42d1c0aaea9468",
+    "src/app.mjs": "cffb8477c23f4a219f6f21cab78fbd8b6c89cafdefbe24ee57a1c30e40d75c3e",
+    "src/transports.mjs": "fb9c71c0ac2c1702794c0b42f824a731b6cc7df832848a163e2c36233019ba89",
+    "src/telephony.mjs": "2c574591b828892fc67d5a48826128aa7a449b468f6bad65cfe21f6f45092fe1",
+    "src/trajectory.mjs": "ebcf78f056d5d95eec3b855eec9f629c3d8bb0dcf0a431919ee0a8d0ded796d0"
+  },
+  "storage": {
+    "freeGiBBeforeChecks": 15,
+    "requiredGiBIncludingReserve": 31,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  },
+  "remainingVerification": "Current Realtime discovery on an approved live Twilio destination."
+}

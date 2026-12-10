@@ -1,0 +1,48 @@
+{
+  "schema": "gen-3660-phone-disallowed-phrase-verification-v1",
+  "date": "2026-11-18",
+  "sourceSha256": {
+    "src/app.mjs": "a3c0b268e6957232b9920a42ef3c9d3dbc928d230e81e24e4c4f4a07152caa7d",
+    "src/telephony.mjs": "97ce731cf529185bf86790c0dd5811056a9f12be2660b3caae3ff8b479d7aab3",
+    "src/trajectory.mjs": "e747dcc79e6d746173c06e5b650b44698db8954ee7c0ff1db962709592fc65e1",
+    "src/transports.mjs": "bb1e53f4d0138219ff1ea0642f8bca7e6dd3da028bc380126279260d6da6ea11",
+    "web/app.js": "707b3c9f6199f95c04407c4de759f99ca744a335bed19b884624df720bdcd46e",
+    "web/index.html": "4ac26b58f93227392c4ea9308461558d8b9b766d3db51a5624f880c09b19795a",
+    "test/app.test.mjs": "a3c5ff067d9568da07bccdb7ba2cf2660bc05413b2e6b6cbf8af2d4de0e5a6d4",
+    "test/trajectory.test.mjs": "9be372ee8b5b960188cc948ed03a59ca203fd0fe1177b04dad2141a0a7892fc2"
+  },
+  "signedRelayRegression": {
+    "fixture": "Real request and signed relay handlers with simulated Twilio REST, speech, and OpenAI Realtime peers",
+    "expectedPhrases": ["nine", "tomorrow"],
+    "disallowedPhrases": ["does not open"],
+    "contradictoryReply": "The test office does not open at nine tomorrow.",
+    "oldVerdict": "pass",
+    "newVerdict": "fail at turn 1",
+    "failedCallCreatedNoDraft": true,
+    "conflictingOrMalformedCriteriaRejectedBeforeCall": true,
+    "proposalContainingDisallowedPhraseRejectedBeforeSpeech": true,
+    "editedDisallowedPhrasesPersisted": true,
+    "discoveryAndStoredReplayAgreed": true,
+    "replayModelSessions": 0
+  },
+  "frontend": {
+    "fixture": "Current frontend script and element IDs in a simulated DOM connected to the actual request handler",
+    "formPostsVerified": 2,
+    "matchedDisallowedPhraseDisplayed": true,
+    "emptyOptionalFieldOmitted": true,
+    "destinationChangeClearedDisallowedPhrasesAndConsent": true
+  },
+  "checks": {
+    "phoneQaTestsPassed": 18,
+    "openEvalsScenarioTestsPassed": 10,
+    "liveProviderRequests": 0
+  },
+  "storage": {
+    "freeGiBAtPreflight": 13.0,
+    "requiredGiBAtPreflight": 30.0,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "frontendFixtureBytesBeforeTeardown": 258,
+    "frontendFixtureRemoved": true
+  },
+  "remainingVerification": ["Live custom check on an approved Twilio destination"]
+}

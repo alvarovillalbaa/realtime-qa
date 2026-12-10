@@ -1,0 +1,43 @@
+{
+  "schema": "gen-3660-phone-qa-mixed-call-v1",
+  "project": "Phone QA",
+  "date": "2026-11-18",
+  "scope": "Actual local request handler with five stored trajectories, three discoveries, and an instrumented telephony adapter.",
+  "before": {
+    "firstBatchCallTypes": ["replay", "replay", "replay"]
+  },
+  "after": {
+    "batches": [
+      ["replay", "replay", "custom discovery"],
+      ["replay", "replay", "discovery"],
+      ["replay", "discovery"]
+    ],
+    "peakActiveCalls": 3,
+    "customCheckReachedFirstDiscovery": true,
+    "customDiscoveryStatus": "call_failed",
+    "activeSiblingKeptJobOpenAfterFailure": true,
+    "overlappingRunRejected": true,
+    "storedReplaysPassed": 5,
+    "successfulDiscoveriesSavedAsDrafts": 2,
+    "resultsKeepReplaySelectionAndDiscoveryOrder": true,
+    "activeCallsAfterCompletion": 0
+  },
+  "sourceSha256": {
+    "src/app.mjs": "0ef2535a43367fb3cdcc10475003f370ec518108fd51289a44341fbadb906fe9",
+    "src/trajectory.mjs": "01b8f1c78666b10e85d4dbdaa59f73bc66b1ce8b17546ca277db674911836140",
+    "test/app.test.mjs": "7f8c912ecf050a515ef791d33020d808b33bff76280458629db4588c0409605f"
+  },
+  "checks": {
+    "packageTestsPassed": 19,
+    "sourceSyntaxChecksPassed": 2,
+    "realPhoneCalls": 0,
+    "liveProviderRequests": 0
+  },
+  "storage": {
+    "freeGiBAtPreflight": 19.0,
+    "requiredGiBAtPreflight": 30.0,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "scope": "Temporary suites for local tests and this verification receipt."
+  },
+  "remainingVerification": ["Live call through Twilio to an approved destination"]
+}

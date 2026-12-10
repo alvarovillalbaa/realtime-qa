@@ -1,0 +1,67 @@
+{
+  "schema": "phone-qa-scored-call-terminal-verification-v1",
+  "sourceSha256": {
+    "src/telephony.mjs": "167369ad3b3b1bc7d46972fa494eeef22cb0db0dcbefed17f9b91fa488543183",
+    "web/app.js": "dc15138722d472fff745043daca77b6f224776a12bd936b37871778f81917757",
+    "test/app.test.mjs": "6945e46ff23a30912ce1287994e23d0092a5ca97e6b72e1b7a708963616c8b6e",
+    "scripts/verify-native.mjs": "64a28abd2f9099cca1f6e40c1e9eb28175e2eb60db6f6cad2e4caf8200fa6d48",
+    "scripts/verify-recorded-discovery.mjs": "090210652fca5e7ef6155cc8b0cf7a9d39fde98f69a6adfff7e97e94c6b0fc49"
+  },
+  "regression": {
+    "previousCodeReleasedFourthCallBeforeTerminalVerification": true,
+    "currentCodeWaitedForSameCallAndAccount": true,
+    "wrongAccountKeptWorkspaceHold": true,
+    "scoredTranscriptPreserved": true,
+    "packageTestsPassed": 35
+  },
+  "chrome": {
+    "browser": "157.0.8103.79",
+    "sandbox": true,
+    "transport": "Loopback HTTP and WebSocket with scripted provider peers",
+    "consentRejectedBeforeCreate": true,
+    "unapprovedNumberRejectedBeforeCreate": true,
+    "discoveriesPassed": 3,
+    "unscoredObservations": 2,
+    "refinedStoredAndDiscarded": true,
+    "replayPassed": true,
+    "contradictionFailedAtTurn": 1,
+    "lateContradictionShownBeyondTranscriptPreview": true,
+    "busyBeforeRelay": true,
+    "replayRealtimeSessions": 0,
+    "interruptedInterimReplyUnscored": true,
+    "interruptedCallKeptHold": true,
+    "terminationUpdates": 2,
+    "interruptedRelays": 1,
+    "scoredCallKeptVerdictAndTranscript": true,
+    "scoredCallKeptUnresolvedHold": true,
+    "uncertainCreationStoppedRun": true,
+    "retryRejectedBeforeCreate": true,
+    "holdSurvivedServerRestart": true,
+    "suiteEditingAvailableAfterStop": true,
+    "simulatedCalls": 9,
+    "cleanRelayClosures": 6,
+    "openWebSockets": 0,
+    "relayConnections": 7,
+    "peakRelays": 3,
+    "realtimeSessions": 3,
+    "decisions": 5,
+    "busyLookups": 1,
+    "scratchRemoved": true
+  },
+  "recordedReplay": {
+    "scoredTurnsReproduced": 2,
+    "storedReplayPassed": true,
+    "mismatchFailedAtTurn": 3,
+    "replayRealtimeSessions": 0,
+    "providerNetworkRequests": 0,
+    "scratchRemoved": true
+  },
+  "realCalls": 0,
+  "storage": {
+    "freeGiB": 12.9,
+    "requiredGiB": 30.1,
+    "scratchLimitGiB": 0.1,
+    "scratchRemoved": true,
+    "standingAuthorization": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  }
+}

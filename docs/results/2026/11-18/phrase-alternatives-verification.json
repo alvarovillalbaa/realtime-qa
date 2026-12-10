@@ -1,0 +1,56 @@
+{
+  "schema": "gen-3660-phone-phrase-alternatives-verification-v1",
+  "notionBriefRevision": "2026-11-18T19:22:31.692Z",
+  "historicalFailures": {
+    "originalPassed": 0,
+    "correctedPassed": 0,
+    "legacyTurnVerdictsReproduced": 7,
+    "correctedProposalsWithConjunctivePhrases": 16
+  },
+  "testsPassed": 20,
+  "sourceSha256": {
+    "src/trajectory.mjs": "412e699cf366c6cd05ef2ab9239522fc0abfbc2c9a4c62261c8ce551800bd957",
+    "src/transports.mjs": "1da933398ee2c6e1a49a39192c979d28d312a4be30c7f4f053ab3007c06253be",
+    "src/app.mjs": "bd6f76a2651c9cd0f8ed6ca2e7919d377add0f4cc8985e2c23178d5e21cad4a6",
+    "web/app.js": "3aa090fb237f20c1f3c07bdc54efcbe272fcb916b8923eab0e8d1725f37ba1b4",
+    "test/trajectory.test.mjs": "8c62c18a3456bb6636f88d16dbca38e98a62645f43dd17e0a2cdad52b59acb2b",
+    "test/transports.test.mjs": "16214196e0cd6d84ea0897f644880d5ef40808668b48f5af56fcea62656e29e9",
+    "test/app.test.mjs": "cda87d3843d4789185a1a99da810d6c2c9917f332566f909f0c108dd7af6d2e1",
+    "docs/results/2026/11-18/phone-job-verification.json": "ed492c80c13d8028122a90f0bb78324f32ce0183cd90894149a1e93ca3d0914c"
+  },
+  "signedRelay": {
+    "syntheticRestRequests": 8,
+    "discoveryModelSessions": 3,
+    "replayModelSessions": 0,
+    "observationUsedBeforeScoring": true,
+    "rejectedQuestionWithAnAlternativeBeforeSpeech": true,
+    "storedTrajectoryReplayedWithADifferentAllowedWording": true,
+    "missingRequiredAndMissingAlternativeBothFail": true
+  },
+  "frontendResultRenderer": {
+    "environment": "Node VM with a simulated DOM",
+    "fixtures": {
+      "positive": {
+        "passed": true,
+        "matched": "Matched: starts at 9 a.m."
+      },
+      "missingRequired": {
+        "passed": false,
+        "matched": "Matched: begins at nine"
+      },
+      "missingAlternative": {
+        "passed": false,
+        "matched": null
+      }
+    }
+  },
+  "liveTwilioCalls": 0,
+  "liveProviderRequests": 0,
+  "storage": {
+    "freeGiBAtPreflight": 16.5,
+    "requiredGiBAtPreflight": 30,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "dependencyInstalls": 0,
+    "testScratchRemoved": true
+  }
+}

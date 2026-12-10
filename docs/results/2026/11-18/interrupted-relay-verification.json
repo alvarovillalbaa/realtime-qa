@@ -1,0 +1,51 @@
+{
+  "schema": "gen-3660-phone-interrupted-relay-v1",
+  "project": "Phone QA",
+  "date": "2026-11-18",
+  "scope": "Actual request and signed relay handlers with two parallel stored calls, simulated Twilio REST responses, and in-memory WebSockets.",
+  "before": {
+    "interruptedCallStatus": "relay_failed",
+    "completedTurnsInInterruptedResult": 0
+  },
+  "after": {
+    "interruptedCallStatus": "relay_failed",
+    "completedTurnsInInterruptedResult": 1,
+    "completedCheckPassed": true,
+    "unfinishedSecondReplyExcluded": true,
+    "jobStayedRunningForSibling": true,
+    "siblingStatus": "scored",
+    "siblingPassed": true,
+    "siblingCompletedTurns": 2,
+    "jobState": "completed",
+    "storedTrajectoryIdsPreserved": true,
+    "newDrafts": 0,
+    "realtimeModelSessions": 0
+  },
+  "frontend": {
+    "scope": "Current frontend script with a simulated DOM and fixture API responses",
+    "storedReplayFormVerified": true,
+    "interruptionLabelAndCompletedCheckDisplayed": true,
+    "siblingPassDisplayed": true
+  },
+  "checks": {
+    "packageTestsPassed": 19,
+    "sourceSyntaxChecksPassed": 4,
+    "realPhoneCalls": 0,
+    "networkListeners": 0,
+    "liveProviderRequests": 0
+  },
+  "sourceSha256": {
+    "src/telephony.mjs": "c964c4529fb524536a4791e0f2c9db33c370c3f6043518f8354d01994be8d63e",
+    "src/trajectory.mjs": "01b8f1c78666b10e85d4dbdaa59f73bc66b1ce8b17546ca277db674911836140",
+    "src/transports.mjs": "c69fa0781b1e9663bc575a6afffc988b09a807cef294ee3919d53a18e0b20a12",
+    "web/app.js": "44622abec06b0bc564dfdce496b685086a999ca74bbbe2086cfd5fdcb0a2d862",
+    "test/app.test.mjs": "d8b89d94e8cc1ec5e2007f27817a2e86f643dc03c975db3c7c51bd6ff17e2cb7"
+  },
+  "storage": {
+    "freeGiBAtPreflight": 11.8,
+    "requiredGiBAtPreflight": 30.0,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "scope": "Temporary suite files for the local tests and this receipt. Test teardown removed the temporary directories."
+  },
+  "remainingVerification": ["Live end-to-end call through Twilio to an approved destination"]
+}

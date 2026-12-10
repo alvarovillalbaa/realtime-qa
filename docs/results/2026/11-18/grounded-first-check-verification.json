@@ -1,0 +1,46 @@
+{
+  "schema": "gen-3660-phone-grounded-first-check-v1",
+  "scope": "Phone QA request handler with a signed in-memory Conversation Relay, scripted Twilio REST and Realtime peers, and an offline diagnostic using archived fictional calls.",
+  "testsPassed": 23,
+  "signedRelayFixture": {
+    "firstModelDecisionReceivedFinalOpeningObservation": true,
+    "interimTranscriptCouldNotGroundTheScoredCheck": true,
+    "invalidProposalReceivedFeedbackBeforeSpeech": "expected-phrase-not-observed",
+    "storedUnscoredObservations": 2,
+    "storedScoredTurns": 1,
+    "exactReplyPassed": true,
+    "allowedParaphrasePassedOnReplay": true,
+    "wrongSubjectAndWrongTimeFailedAt": 3,
+    "contradictionFailedDespiteMatchingExpectedPhrase": true,
+    "storedReplayModelSessions": 0,
+    "customCheckStillFollowedOperatorPhrases": true,
+    "legacyTrajectoryWithoutAnObservationReplayed": true
+  },
+  "archivedDiagnostic": {
+    "source": "phone-job-verification.json",
+    "sourceSha256": "ed492c80c13d8028122a90f0bb78324f32ce0183cd90894149a1e93ca3d0914c",
+    "archivedFirstProposalsRejectedBeforeSpeech": 3,
+    "rejectionReason": "expected-phrase-in-question",
+    "scriptedReplacementsPassedAndReplayed": 3,
+    "wrongFactsFailedAtSecondTurn": 3
+  },
+  "sourceSha256": {
+    "src/trajectory.mjs": "5aa364e49dfe55ced785faf5792e9f9bdaa365464e658c0150c8ee929df84a35",
+    "src/transports.mjs": "b3a0662170700d92d1b289b1357273e92520a29fdba6daa2290d6480b7986836",
+    "src/telephony.mjs": "d6961738543f27aeeda1d54d3bbe791b63583617c3addf2ecdeda64169bd42cd",
+    "src/app.mjs": "e5006ffb3341c53d4b3168238400975b466e9e2ec31589c04bd4b3f8672e6166",
+    "test/trajectory.test.mjs": "db65db69cda7700e331f36e66904297e7367057d6c9dea1af1d580762a440df1",
+    "test/transports.test.mjs": "56a66a1eb435a0b2fea84bdc02618b0a71f61d58e77e6fc6d9fc863d1f046290",
+    "test/app.test.mjs": "286771f4ea4e56cf1d37f7163dcc0c217c333e930d7c59ee86a1e6fa990e497f",
+    "package-lock.json": "9cf94b80fef532957c43661062933076ee81a5181cc4a59eeae513a72bf92299"
+  },
+  "storage": {
+    "preflightFreeGiB": 11.9,
+    "preflightRequiredGiB": 30.0,
+    "scope": "Reused installed dependencies. The tests removed their disposable trajectory directories.",
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  },
+  "liveCalls": 0,
+  "externalModelRequests": 0,
+  "remainingVerification": ["Live Realtime discovery with the new observation sequence", "Discovery and replay over Twilio on an approved destination"]
+}

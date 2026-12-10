@@ -1,0 +1,112 @@
+{
+  "schema": "phone-qa-interrupted-relay-cleanup-v1",
+  "delivery": "local fixtures with no provider network traffic",
+  "beforeChange": {
+    "terminationRequestObserved": false,
+    "redRegressionCases": 2
+  },
+  "signedRelayCases": [
+    {
+      "receipt": "matching terminal status for the interrupted call",
+      "currentSiblingPassed": true,
+      "completedChecksPreserved": 1,
+      "interimReplyScored": false,
+      "createdCalls": 4,
+      "holdReleased": true
+    },
+    {
+      "receipt": "terminal status for another account and in-progress status for the interrupted call",
+      "currentSiblingPassed": true,
+      "completedChecksPreserved": 1,
+      "interimReplyScored": false,
+      "createdCalls": 3,
+      "laterReplayStatus": "not_started",
+      "retryHttpStatus": 409,
+      "holdReleased": false
+    }
+  ],
+  "packageChecksPassed": 33,
+  "native": {
+    "browser": "157.0.8103.79",
+    "sandbox": true,
+    "transport": "Loopback HTTP and WebSocket with scripted provider peers",
+    "consentRejectedBeforeCreate": true,
+    "unapprovedNumberRejectedBeforeCreate": true,
+    "discoveriesPassed": 3,
+    "unscoredObservations": 2,
+    "refinedStoredAndDiscarded": true,
+    "replayPassed": true,
+    "contradictionFailedAtTurn": 1,
+    "lateContradictionShownBeyondTranscriptPreview": true,
+    "busyBeforeRelay": true,
+    "replayRealtimeSessions": 0,
+    "interruptedInterimReplyUnscored": true,
+    "interruptedCallKeptHold": true,
+    "terminationUpdates": 1,
+    "interruptedRelays": 1,
+    "uncertainCreationStoppedRun": true,
+    "retryRejectedBeforeCreate": true,
+    "holdSurvivedServerRestart": true,
+    "suiteEditingAvailableAfterStop": true,
+    "simulatedCalls": 8,
+    "cleanRelayClosures": 5,
+    "openWebSockets": 0,
+    "relayConnections": 6,
+    "peakRelays": 3,
+    "realtimeSessions": 3,
+    "decisions": 5,
+    "busyLookups": 1,
+    "scratchRemoved": true
+  },
+  "recorded": {
+    "archivedInputs": {
+      "../lab/docs/results/2026/11-18/gen-3660-realtime-tool-discovery.json": "503d6caede66474ba5b1f8940acaba282c8b5dbb00fb4b94540e0c476d733a9b",
+      "docs/results/2026/11-18/phone-job-verification.json": "ed492c80c13d8028122a90f0bb78324f32ce0183cd90894149a1e93ca3d0914c"
+    },
+    "originalFailedDecisionArgumentsUsed": 10,
+    "projectedSuccessfulDecisionsUsed": 3,
+    "historicProposedQuestionsSpoken": 0,
+    "historicDraftsCreated": 0,
+    "historicArchivesExhausted": 3,
+    "historicFeedback": {
+      "expected-phrase-in-question": 8,
+      "invalid-turn": 1,
+      "check-required": 1
+    },
+    "positiveContextLengths": [
+      1,
+      2,
+      3
+    ],
+    "archivedPositiveContextLengths": [
+      0,
+      1,
+      2
+    ],
+    "archivedScoredTurnsReproduced": 2,
+    "storedReplayPassed": true,
+    "mismatchFailedAtTurn": 3,
+    "replayProviderSessions": 0,
+    "simulatedCalls": 6,
+    "confirmedFailureTerminations": 3,
+    "providerNetworkRequests": 0,
+    "realCalls": 0,
+    "scratchRemoved": true
+  },
+  "sourceSha256": {
+    "src/telephony.mjs": "d1c719fb787d6b54305c854abda6de831ce9be2e269b1a28413750440e1bb29a",
+    "src/app.mjs": "cffb8477c23f4a219f6f21cab78fbd8b6c89cafdefbe24ee57a1c30e40d75c3e",
+    "src/transports.mjs": "fb9c71c0ac2c1702794c0b42f824a731b6cc7df832848a163e2c36233019ba89",
+    "web/app.js": "ae177aefc82a6ef0701392af8fe9b4fbc69fbad4cd7b18210b78c5e2e3521dad",
+    "test/app.test.mjs": "f0e28e9558f9c0df466c6d90bda1ad46f29821214196b93d91638636596c1ac4",
+    "scripts/verify-native.mjs": "e33f256f3d5df450b5930f23d77c353931f2b6effb06437cbbaae471dc3a9821",
+    "scripts/verify-recorded-discovery.mjs": "dfee4755f59224f2eb4aafa9c72f35f24b439921ff5ae25b7ba82163878f0462"
+  },
+  "storage": {
+    "freeGib": 13.6,
+    "requiredGib": 30.1,
+    "existingBrowserReused": true,
+    "temporaryResourcesRemoved": true,
+    "exception": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  }
+}

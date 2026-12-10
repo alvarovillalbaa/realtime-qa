@@ -1,0 +1,75 @@
+{
+  "schema": "phone-qa-durable-call-hold-verification-v1",
+  "scope": "Actual Phone QA request handler, local storage, browser UI, and signed loopback relay with scripted peers.",
+  "runtime": "Node 26.8.2",
+  "checks": {
+    "command": "node --test",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baselineRaceAcceptedTwoRuns": true,
+  "durableHold": {
+    "filename": "call-hold.json",
+    "mode": "0600",
+    "fields": [
+      "jobId",
+      "startedAt"
+    ],
+    "acquiredBeforeDispatch": true,
+    "competingInstancesAccepted": 1,
+    "competingInstancesBlocked": 1,
+    "processExitAtDispatchBlockedRestart": true,
+    "unexpectedTransportFailureRetainedHold": true,
+    "conflictingRelayAndRestCallIdsRetainedHoldWithoutSpeaking": true,
+    "explicitProviderRejectionAllowedLaterBatches": true,
+    "knownCompletionReleasedHold": true,
+    "suiteAccessibleWhileHeld": true,
+    "localClearanceFixtureRestoredDispatch": true
+  },
+  "nativeVerification": {
+    "browser": "157.0.8103.79",
+    "sandbox": true,
+    "transport": "Loopback HTTP and WebSocket with scripted provider peers",
+    "consentRejectedBeforeCreate": true,
+    "unapprovedNumberRejectedBeforeCreate": true,
+    "discoveriesPassed": 3,
+    "unscoredObservations": 2,
+    "refinedStoredAndDiscarded": true,
+    "replayPassed": true,
+    "contradictionFailedAtTurn": 1,
+    "busyBeforeRelay": true,
+    "replayRealtimeSessions": 0,
+    "uncertainCreationStoppedRun": true,
+    "retryRejectedBeforeCreate": true,
+    "holdSurvivedServerRestart": true,
+    "suiteEditingAvailableAfterStop": true,
+    "simulatedCalls": 7,
+    "cleanRelayClosures": 5,
+    "openWebSockets": 0,
+    "relayConnections": 5,
+    "peakRelays": 3,
+    "realtimeSessions": 3,
+    "decisions": 5,
+    "busyLookups": 1,
+    "scratchRemoved": true
+  },
+  "liveProviderRequests": 0,
+  "sourceSha256": {
+    "src/app.mjs": "cffb8477c23f4a219f6f21cab78fbd8b6c89cafdefbe24ee57a1c30e40d75c3e",
+    "src/telephony.mjs": "2c574591b828892fc67d5a48826128aa7a449b468f6bad65cfe21f6f45092fe1",
+    "src/transports.mjs": "750fe9e86893eee50618e632cd042be80f132eb22bba5b7e5aff7aad9161d494",
+    "src/trajectory.mjs": "5aa364e49dfe55ced785faf5792e9f9bdaa365464e658c0150c8ee929df84a35",
+    "web/app.js": "13a9db0741ccb1d01823830cb8fc9c79e2007ae2c735caa4bd3aaf7fdf39571c",
+    "test/app.test.mjs": "8d11fa6b640d3dc552e73590863fa1af6c65ef75524d81ad0bc2ec45545fc3d7",
+    "scripts/verify-native.mjs": "c33f38fb87cb58684b4850487896f8a4ce4948b87465a2fa0c8b610ad526ae70",
+    "README.md": "a0afacba41f703387004bf820a5c272c1c10d9dfb3155175d05dcebbe099080b"
+  },
+  "storage": {
+    "freeGiBBeforeChecks": 13.8,
+    "requiredGiBIncludingReserve": 31,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "temporaryVerificationResourcesRemoved": true
+  },
+  "remainingVerification": "One approved live call through Twilio's TLS relay and live Realtime discovery with the current Node transport."
+}

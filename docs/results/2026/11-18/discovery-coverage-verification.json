@@ -1,0 +1,45 @@
+{
+  "schema": "gen-3660-phone-discovery-coverage-v1",
+  "notionBriefRevision": "2026-11-18T19:22:31.692Z",
+  "scope": "Actual Phone QA request handler, scripted decisions and signed Conversation Relay fixture with in-memory peers.",
+  "testsPassed": 21,
+  "mixedBatch": {
+    "storedReplays": 5,
+    "discoveries": 3,
+    "peakConcurrentCalls": 3,
+    "identicalStoredChecksCollapsedTo": 1,
+    "newDraftPrioritizedInNextDiscovery": true,
+    "scriptedDecisionChoseDifferentQuestionUponSeeingNewDraft": true,
+    "discardedAndOtherDestinationDefinitionsExcluded": true,
+    "discoveryFailurePreservedRemainingWork": true
+  },
+  "coverageBounds": {
+    "maxDistinctChecks": 8,
+    "maxEncodedBytes": 6000,
+    "shortCheckControlSupplied": 12,
+    "shortCheckControlIncluded": 8,
+    "longMultibyteControlSupplied": 12,
+    "longMultibyteControlIncluded": 3
+  },
+  "signedRelay": {
+    "storedRequiredAlternativeAndDisallowedPhrasesReachedDecisionContext": true,
+    "unscoredObservationsAndPastRespondentTranscriptsExcludedFromCoverage": true,
+    "realtimeSessionsOpenedByStoredReplays": 0
+  },
+  "sourceSha256": {
+    "src/app.mjs": "e5006ffb3341c53d4b3168238400975b466e9e2ec31589c04bd4b3f8672e6166",
+    "src/transports.mjs": "c32162ca616c8c3b76c2ade7cfb882aa45caae940a514be4a34b774280c87010",
+    "src/trajectory.mjs": "412e699cf366c6cd05ef2ab9239522fc0abfbc2c9a4c62261c8ce551800bd957",
+    "src/telephony.mjs": "c964c4529fb524536a4791e0f2c9db33c370c3f6043518f8354d01994be8d63e",
+    "test/app.test.mjs": "9b5d4b012c94587412744d84f5af2b7719ff84506d2e0d747a9fbe38017edf25",
+    "package-lock.json": "9cf94b80fef532957c43661062933076ee81a5181cc4a59eeae513a72bf92299"
+  },
+  "storage": {
+    "preflightFreeGiB": 16.8,
+    "requiredGiB": 30,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "scope": "Installed dependencies, disposable local suites and in-memory transports. Suite directories were removed by the test teardown."
+  },
+  "liveCalls": 0,
+  "remainingVerification": ["Twilio call to an approved destination", "Effect of coverage on live Realtime discovery"]
+}

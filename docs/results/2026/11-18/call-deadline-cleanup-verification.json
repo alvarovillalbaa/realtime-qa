@@ -1,0 +1,32 @@
+{
+  "schema": "gen-3660-phone-qa-call-deadline-cleanup-v1",
+  "scope": "Phone QA request handler, Twilio REST adapter with scripted responses, and a signed Conversation Relay served over in-memory sockets.",
+  "testsPassed": 25,
+  "syntaxChecksPassed": 5,
+  "deadline": {
+    "localCallSeconds": 120,
+    "cleanupBudgetSeconds": 6,
+    "pendingStatusLookupAborted": true,
+    "pendingToAnsweredRace": ["request canceled", "observe in-progress", "request completed", "confirm completed"],
+    "connectedRelay": "Closed after the first completed check and before the second reply. The result kept the first check and the provider update requested completed.",
+    "matchingTerminalReceipt": "The next batch waited for the receipt, then placed its postponed call.",
+    "mismatchedAccount": "The app did not accept the terminal update. Both sibling attempts settled and the fourth trajectory was marked not_started with no outbound create request."
+  },
+  "sourceSha256": {
+    "src/transports.mjs": "85fa7728a1883a56f3e89af1b554dc9b191acd057a725b422fc503c32cd59ab1",
+    "src/telephony.mjs": "44f248c5c70e684057913e281e6d9382a1ccddc853deeb411b5af630181f3802",
+    "src/app.mjs": "74275dceb9f5fc0026aa357d65aeb56508feeee3de22b3e9b15c5a257df92873",
+    "web/app.js": "4c19f7672040fea32a79140a9f353e509d2c92da8fc8bd89f684efd3f357f1ca",
+    "test/app.test.mjs": "8fe8b9cba4029410629450da6c10bdae593d2396937307e0bba37920de912f64",
+    "package-lock.json": "9cf94b80fef532957c43661062933076ee81a5181cc4a59eeae513a72bf92299"
+  },
+  "storage": {
+    "preflightFreeGiB": 14.7,
+    "preflightRequiredGiB": 30.0,
+    "scope": "Reused installed dependencies. Fixtures used in-memory sockets and disposable suite directories removed at teardown.",
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  },
+  "reference": "https://www.twilio.com/docs/voice/api/call-resource#update-a-call",
+  "externalProviderRequests": 0,
+  "remainingVerification": ["Discovery, stored replay, and deadline cleanup on an approved live Twilio destination"]
+}

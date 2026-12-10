@@ -1,0 +1,53 @@
+{
+  "schema": "gen-3660-phone-qa-opening-observation-v1",
+  "date": "2026-11-18",
+  "sourceSha256": {
+    "src/app.mjs": "81a7f3f28008e03f8f71125aae6fc81c18aecb6952e52a6841813c6ee3c78af6",
+    "src/telephony.mjs": "01bc685373f99a452e43f7768e083ce380ebeb576289419467c1d3064c1b8b88",
+    "src/trajectory.mjs": "5790226c8a0a0be13194889812130d9ae652b93544c7c7908204a1ec0750212d",
+    "src/transports.mjs": "dade37ba9c1426ca970cdc8a26d9400a1aeeb9b91e1954d047b8ad8e670a9e6b",
+    "web/app.js": "5b380e5fb335802b706f013744825f5c50646e70ea284ceb3b5c534508b4e943",
+    "test/app.test.mjs": "866ed4ee0a313166a852516e7867a74d29c6e15d248d7c8d0611807a99a3c743",
+    "test/trajectory.test.mjs": "f53ea32056f09ee65eafd4d6e289b818a4774d6c58141f73501bf3e92750ed01",
+    "test/transports.test.mjs": "83de55e66e10bb1ea722847cd7f46dc5e832a94b3d6b3e5c1503d676b1cf8f84"
+  },
+  "verification": {
+    "fullTestsPassed": 18,
+    "baselineTestsPassed": 17,
+    "signedRelayTestRepeatedIndependently": true,
+    "syntaxChecksPassed": true,
+    "renderCheckedWithSimulatedDom": true,
+    "providerKeysUnset": true,
+    "externalCalls": 0
+  },
+  "observed": {
+    "transport": "Actual request and signed relay handlers with synthetic REST, speech and Realtime events over an in-memory connection",
+    "mockCallCreations": 5,
+    "mockRealtimeSessions": 3,
+    "replayedTrajectories": 2,
+    "additionalModelSessionsDuringReplay": 0,
+    "ordinaryDiscovery": {
+      "openingQuestion": "This is an authorized QA call. What passes are available?",
+      "openingReply": "The morning pass is available.",
+      "openingScored": false,
+      "followUpQuestion": "When does the morning pass begin?",
+      "followUpReply": "The morning pass begins at nine.",
+      "expectedPhrases": [
+        "nine"
+      ],
+      "draftCreated": true,
+      "storedReplayMatched": true
+    },
+    "negativeControls": [
+      "An observation alone cannot be stored or earn a passing result.",
+      "Finishing after an observation prompts the planner to add a scored check.",
+      "A proposed question containing its expected phrase receives feedback before speech.",
+      "Repeating finish without a scored check reaches the seven-proposal limit."
+    ]
+  },
+  "remainingVerification": [
+    "Live revised Realtime discovery",
+    "Default Node Realtime connection",
+    "Approved Twilio test call"
+  ]
+}

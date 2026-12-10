@@ -1,0 +1,47 @@
+{
+  "schema": "gen-3660-phone-final-transcript-verification-v1",
+  "notionBriefRevision": "2026-11-18T19:22:31.692Z",
+  "sourceSha256": {
+    "src/transports.mjs": "37850eebf1970819f318c68081979d664f98af34ad3df8f75118b250e591f3fd",
+    "src/trajectory.mjs": "412e699cf366c6cd05ef2ab9239522fc0abfbc2c9a4c62261c8ce551800bd957",
+    "src/telephony.mjs": "c964c4529fb524536a4791e0f2c9db33c370c3f6043518f8354d01994be8d63e",
+    "test/app.test.mjs": "d3d885e733d1aefa1409fcc8bf5fc70212ab233d8b13d20b2940a3463f93aa31",
+    "test/transports.test.mjs": "ec231f9b791b65bdf71aa7ccd5cdcac3d64122e67d60cedcfc51b632b3fb8d58",
+    "docs/results/2026/11-18/phone-job-verification.json": "ed492c80c13d8028122a90f0bb78324f32ce0183cd90894149a1e93ca3d0914c"
+  },
+  "officialProtocol": {
+    "settings": "https://www.twilio.com/docs/voice/twiml/connect/conversationrelay",
+    "messageSchema": "https://www.twilio.com/docs/voice/conversationrelay/websocket-messages"
+  },
+  "checkedRelayAttributes": {
+    "partialPrompts": false,
+    "partialPromptOnHangup": false,
+    "reportInputDuringAgentSpeech": "none"
+  },
+  "packageTestsPassed": 20,
+  "repeatedFocusedRuns": 3,
+  "originalVerdictsRegraded": 7,
+  "discoveryAndReplay": {
+    "syntheticTwilioRequests": 10,
+    "discoverySessions": 4,
+    "replayModelSessions": 0,
+    "contradictionToolArrayBoundChecked": true,
+    "disallowedPhraseInQuestionRejectedBeforeSpeech": true,
+    "passingAlternativeStored": true,
+    "finalContradictionWithPositivePhraseRejected": true,
+    "matchingInterimFragmentIgnored": true,
+    "contradictedDiscoveryCreatedNoDraft": true,
+    "replayReproducedContradiction": true,
+    "hangupPreservedCompletedTurnsOnly": true
+  },
+  "liveTwilioCalls": 0,
+  "liveProviderRequests": 0,
+  "storage": {
+    "freeGiBAtPreflight": 16,
+    "requiredGiBAtPreflight": 30,
+    "dependencyInstalls": 0,
+    "temporaryTestDirectoryRemoved": true,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md"
+  },
+  "proofBoundary": "The app generated the documented TwiML and handled scripted final and interim transcripts through its signed relay. Real provider behavior on the revised call configuration remains pending."
+}

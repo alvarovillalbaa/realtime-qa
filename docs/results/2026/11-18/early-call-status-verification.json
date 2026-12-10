@@ -1,0 +1,49 @@
+{
+  "schema": "gen-3660-phone-early-call-status-v1",
+  "scope": "Phone QA API and signed Conversation Relay over in-memory streams, using scripted Twilio REST responses and synthetic credentials. Form submission exercised in a minimal DOM fixture.",
+  "providerReference": "https://www.twilio.com/docs/voice/api/call-resource#retrieve-a-call",
+  "testsPassed": 23,
+  "syntaxChecked": ["src/telephony.mjs", "src/transports.mjs", "web/app.js", "test/app.test.mjs"],
+  "storedReplayBatch": {
+    "replays": 6,
+    "batches": 2,
+    "providerStatusesReported": ["busy", "no-answer", "canceled", "failed", "completed"],
+    "transientResponsesIgnored": ["ringing", "HTTP 503", "mismatched account SID"],
+    "delayedStatusCancelledOnSignedRelaySetup": true,
+    "lateCompletedStatusDidNotReplacePassedReplay": true,
+    "realtimeSessions": 0,
+    "resultOrderPreserved": true
+  },
+  "deadline": {
+    "configuredMs": 120000,
+    "deadlineCallbackExercised": true,
+    "pendingStatusRequestAborted": true,
+    "outcome": "transport_timeout"
+  },
+  "renderedOutcomes": [
+    "Destination was busy",
+    "Call was cancelled before the relay connected",
+    "Call ended before the relay connected",
+    "Call failed before the relay connected",
+    "No answer or call declined",
+    "Call timed out",
+    "Pass"
+  ],
+  "sourceSha256": {
+    "src/app.mjs": "e5006ffb3341c53d4b3168238400975b466e9e2ec31589c04bd4b3f8672e6166",
+    "src/transports.mjs": "268073a373dcdd0263988da6c55e73e7f7437fd3425bd4a0250ab999dc8e5d5d",
+    "src/telephony.mjs": "d6961738543f27aeeda1d54d3bbe791b63583617c3addf2ecdeda64169bd42cd",
+    "src/trajectory.mjs": "412e699cf366c6cd05ef2ab9239522fc0abfbc2c9a4c62261c8ce551800bd957",
+    "web/app.js": "3726fd78d93475278ba8c2893901671293b1df788175988642936eac77919302",
+    "test/app.test.mjs": "283cff688fe2daf2b58624e32721506af3cc6aa8d1867a31f6b2bc82931f33da",
+    "package-lock.json": "9cf94b80fef532957c43661062933076ee81a5181cc4a59eeae513a72bf92299"
+  },
+  "storage": {
+    "preflightFreeGiB": 13.2,
+    "requiredGiB": 30,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "scope": "Existing dependencies and temporary suite definitions. The tests removed their suite directories during teardown."
+  },
+  "liveCalls": 0,
+  "remainingVerification": ["Twilio provider status and observed latency on an approved test destination"]
+}

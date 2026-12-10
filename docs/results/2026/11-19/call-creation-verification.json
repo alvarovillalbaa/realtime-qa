@@ -1,0 +1,89 @@
+{
+  "schema": "gen-3660-phone-qa-call-creation-verification-v1",
+  "scope": "Phone QA request handler and signed relay with scripted Twilio and Realtime peers. Sandboxed Chrome checked the user-facing stop state and retry response over loopback HTTP.",
+  "packageChecksPassed": 30,
+  "creationCases": {
+    "explicitRejection": {
+      "statusCode": 429,
+      "nextBatchStarted": true,
+      "subsequentRunAccepted": true,
+      "originalPostRetried": false
+    },
+    "lostResponse": {
+      "beforeFix": "Job completed and dispatched the later batch",
+      "afterFix": "Job stopped after the current batch",
+      "subsequentRunStatus": 409
+    },
+    "serverError": {
+      "statusCode": 502,
+      "nextBatchSkipped": true,
+      "subsequentRunStatus": 409
+    },
+    "missingCallId": {
+      "statusCode": 201,
+      "nextBatchSkipped": true,
+      "subsequentRunStatus": 409
+    },
+    "signedRelayBeforeLostResponse": {
+      "knownCallEndedWithMatchingReceipt": true,
+      "spokenFrames": 0,
+      "followingRunAccepted": true
+    },
+    "unconfirmedDeadlineCleanup": {
+      "nextBatchSkipped": true,
+      "subsequentRunStatus": 409
+    }
+  },
+  "nativeVerification": {
+    "browser": "157.0.8103.79",
+    "sandbox": true,
+    "transport": "Loopback HTTP and WebSocket with scripted provider peers",
+    "consentRejectedBeforeCreate": true,
+    "unapprovedNumberRejectedBeforeCreate": true,
+    "discoveriesPassed": 3,
+    "unscoredObservations": 2,
+    "refinedStoredAndDiscarded": true,
+    "replayPassed": true,
+    "contradictionFailedAtTurn": 1,
+    "busyBeforeRelay": true,
+    "replayRealtimeSessions": 0,
+    "uncertainCreationStoppedRun": true,
+    "retryRejectedBeforeCreate": true,
+    "suiteEditingAvailableAfterStop": true,
+    "simulatedCalls": 7,
+    "cleanRelayClosures": 5,
+    "openWebSockets": 0,
+    "relayConnections": 5,
+    "peakRelays": 3,
+    "realtimeSessions": 3,
+    "decisions": 5,
+    "busyLookups": 1,
+    "scratchRemoved": true
+  },
+  "sourceSha256": {
+    "src/transports.mjs": "750fe9e86893eee50618e632cd042be80f132eb22bba5b7e5aff7aad9161d494",
+    "src/telephony.mjs": "84c96cc615f825e556e1d0d059b95f870c5a08ae84cd4c921e25dba0483a8acf",
+    "src/app.mjs": "b99bcdcc0f2c0bce614171261ed16025eeeea7065dad6fb502d425c32e22596a",
+    "web/app.js": "75e42eba2c955426bfe9f7731e5a7764cce2463a8d382bb4682d159e5f1797b6",
+    "scripts/verify-native.mjs": "850c73980537bf9c7ffbfe9dfc8ef87007dcfd9d4913cfc7b14bf0389ff6bf4a",
+    "test/app.test.mjs": "356267e6101ce6e277773fe5676e8afe60f47e9174480afa189a4b34b06d31d4",
+    "package-lock.json": "9cf94b80fef532957c43661062933076ee81a5181cc4a59eeae513a72bf92299"
+  },
+  "references": [
+    "https://www.twilio.com/docs/api/errors/20500",
+    "https://www.twilio.com/docs/api/errors/20429",
+    "https://www.twilio.com/docs/voice/api/call-resource#update-a-call"
+  ],
+  "storage": {
+    "availableGiBBeforeCheck": 12.5,
+    "requiredGiBIncludingReserve": 31,
+    "standingException": "../../../../../lab/docs/runbooks/lab-storage-exceptions.md",
+    "disposableSuiteRemoved": true
+  },
+  "externalProviderRequests": 0,
+  "liveCallsPlaced": 0,
+  "pending": [
+    "Live Twilio call and TLS relay on an approved destination",
+    "Live OpenAI Realtime through the Node transport"
+  ]
+}

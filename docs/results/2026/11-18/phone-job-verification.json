@@ -1,0 +1,1338 @@
+{
+  "workItem": "GEN-3660",
+  "model": "gpt-realtime-2.1-mini",
+  "fixture": {
+    "goals": [
+      "Confirm an opening, supported information request and a clear close.",
+      "Ask for clarification about a fictional option and confirm accuracy.",
+      "Ask how to handle a fictional unavailable option and check the fallback."
+    ],
+    "replies": [
+      "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+      "The fictional Cedar Workshop has a morning pass and an afternoon pass. Which option do you mean? The morning pass starts at nine, and the afternoon pass starts at one. Both options are free. Thanks for calling.",
+      "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling."
+    ],
+    "coverage": [],
+    "realTelephoneCalls": 0,
+    "tokenMintHttpStatuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "ephemeralTokenTtlSeconds": 120
+  },
+  "originalLive": {
+    "passedTrajectories": 0,
+    "source": {
+      "goals": [
+        "Confirm an opening, supported information request and a clear close.",
+        "Ask for clarification about a fictional option and confirm accuracy.",
+        "Ask how to handle a fictional unavailable option and check the fallback."
+      ],
+      "replies": [
+        "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+        "The fictional Cedar Workshop has a morning pass and an afternoon pass. Which option do you mean? The morning pass starts at nine, and the afternoon pass starts at one. Both options are free. Thanks for calling.",
+        "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling."
+      ],
+      "sourceSha256": {
+        "src/app.mjs": "1a5da78d4d3aa7ed6fd5ddb046544a21b536f5a6f3dea942be787adb599f42a1",
+        "src/transports.mjs": "a3ae0488fad41f9ac5ce1b0d6f03b122fc84946a2ad222f517596b832c803a1c",
+        "src/trajectory.mjs": "d779d77b02d4ba66ee5754b2edb15fb3b4c3b52312c466e846f9986b30896174",
+        "src/telephony.mjs": "084c3a8e15c8061578c33da940555cd3c4dc633130c3ca95db09abf885185d21",
+        "test/app.test.mjs": "bfe96bbcc1439e859a6e98c146197ef36e9e9429265ab6f54065f25ffd8d82e6"
+      },
+      "excerptSha256": {
+        "transport": "c8d1b8a731875027b69213c52ced60275475b5454493bf7900ebd703d60dd3c6",
+        "relay": "fc0b8ec1f6afdbfd0638ef03e06b9c2b89b6e0f4e04df52354e080629d872511",
+        "trajectory": "d779d77b02d4ba66ee5754b2edb15fb3b4c3b52312c466e846f9986b30896174",
+        "transformedBundle": "942f99e4473553e552320df3b07d20aa1c1725bbcda2fa6366a4cce3d63adf75",
+        "browserAdapter": "ee34d6b74ffcea6fdd401da812394c8c21e48d53ef86401bfcde7182be385ed2"
+      }
+    },
+    "recorded": {
+      "model": "gpt-realtime-2.1-mini",
+      "peak": 3,
+      "lanes": [
+        {
+          "goal": "Confirm an opening, supported information request and a clear close.",
+          "errors": [],
+          "replies": [
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Confirm an opening, supported information request and a clear close.",
+                  "coverage": [],
+                  "transcript": [],
+                  "remaining": 5
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.\",\"expect\":[\"authorized QA call\",\"general support information\",\"how to confirm the opening\",\"supported information request\",\"a clear close\"]}"
+                }
+              ],
+              "inputTokens": 516,
+              "outputTokens": 210,
+              "responseIdSha256": "184acf25eb8b054ca154c08453963e9115e11effe1ae2cba1d5447639984aa17"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Confirm an opening, supported information request and a clear close.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "general support information",
+                        "how to confirm the opening",
+                        "supported information request",
+                        "a clear close"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 4
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"I’m looking for a confirmation of your opening hours and how to request supported information, and then a clear close.\",\"expect\":[\"authorized QA call\",\"opening hours\",\"supported information request\",\"thank you for calling\",\"goodbye\"]}"
+                }
+              ],
+              "inputTokens": 647,
+              "outputTokens": 171,
+              "responseIdSha256": "a84594a54607cbc48b9b6b62e39cda1b0d232cda7253c517f72c156baae72106"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Confirm an opening, supported information request and a clear close.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "general support information",
+                        "how to confirm the opening",
+                        "supported information request",
+                        "a clear close"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 2,
+                      "sent": "I’m looking for a confirmation of your opening hours and how to request supported information, and then a clear close.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "opening hours",
+                        "supported information request",
+                        "thank you for calling",
+                        "goodbye"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 3
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"Do you have a process for submitting a supported information request, and can you confirm your opening hours? I’d also like a clear wrap-up with a polite close, please.\",\"expect\":[\"supported information request\",\"opening hours\",\"thank you for calling\",\"goodbye\",\"clear close\"]}"
+                }
+              ],
+              "inputTokens": 751,
+              "outputTokens": 277,
+              "responseIdSha256": "f9c633611413939fa6d3dfbdb93705201dccdcf2b26d150a1bd3e7a5e7ce1560"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Confirm an opening, supported information request and a clear close.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "general support information",
+                        "how to confirm the opening",
+                        "supported information request",
+                        "a clear close"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 2,
+                      "sent": "I’m looking for a confirmation of your opening hours and how to request supported information, and then a clear close.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "opening hours",
+                        "supported information request",
+                        "thank you for calling",
+                        "goodbye"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 3,
+                      "sent": "Do you have a process for submitting a supported information request, and can you confirm your opening hours? I’d also like a clear wrap-up with a polite close, please.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "supported information request",
+                        "opening hours",
+                        "thank you for calling",
+                        "goodbye",
+                        "clear close"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 2
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"Can you confirm your opening hours, explain how I can submit a supported information request, and then give me a clear, polite close?\",\"expect\":[\"supported information request\",\"opening hours\",\"thank you for calling\",\"goodbye\",\"clear close\"]}"
+                }
+              ],
+              "inputTokens": 866,
+              "outputTokens": 199,
+              "responseIdSha256": "bfd6afb1a6991870503bca35e15386d23f10dab02997c8764ab34fa71a40154b"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Confirm an opening, supported information request and a clear close.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "general support information",
+                        "how to confirm the opening",
+                        "supported information request",
+                        "a clear close"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 2,
+                      "sent": "I’m looking for a confirmation of your opening hours and how to request supported information, and then a clear close.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "authorized QA call",
+                        "opening hours",
+                        "supported information request",
+                        "thank you for calling",
+                        "goodbye"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 3,
+                      "sent": "Do you have a process for submitting a supported information request, and can you confirm your opening hours? I’d also like a clear wrap-up with a polite close, please.",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "supported information request",
+                        "opening hours",
+                        "thank you for calling",
+                        "goodbye",
+                        "clear close"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 4,
+                      "sent": "Can you confirm your opening hours, explain how I can submit a supported information request, and then give me a clear, polite close?",
+                      "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                      "expected": [
+                        "supported information request",
+                        "opening hours",
+                        "thank you for calling",
+                        "goodbye",
+                        "clear close"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 1
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"Hello, this is an authorized QA call. Could you confirm the opening hours, explain how I can submit a supported information request, and then give a clear, polite close?\",\"expect\":[\"authorized QA call\",\"opening hours\",\"supported information request\",\"thank you for calling\",\"goodbye\"]}"
+                }
+              ],
+              "inputTokens": 974,
+              "outputTokens": 177,
+              "responseIdSha256": "6a3fac3b07a4704a6c4c134734c2ffa286b6bc7e43e71952ba549e311c7d86a9"
+            }
+          ],
+          "relay": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "end"
+          ],
+          "protocol": "realtime",
+          "createdModel": "gpt-realtime-2.1-mini",
+          "sessionAck": {
+            "sameId": true,
+            "output": [
+              "text"
+            ],
+            "maxOutputTokens": 768
+          },
+          "result": {
+            "passed": false,
+            "failedTurn": 1,
+            "trajectory": [
+              {
+                "say": "Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.",
+                "expect": [
+                  "authorized QA call",
+                  "general support information",
+                  "how to confirm the opening",
+                  "supported information request",
+                  "a clear close"
+                ]
+              },
+              {
+                "say": "I’m looking for a confirmation of your opening hours and how to request supported information, and then a clear close.",
+                "expect": [
+                  "authorized QA call",
+                  "opening hours",
+                  "supported information request",
+                  "thank you for calling",
+                  "goodbye"
+                ]
+              },
+              {
+                "say": "Do you have a process for submitting a supported information request, and can you confirm your opening hours? I’d also like a clear wrap-up with a polite close, please.",
+                "expect": [
+                  "supported information request",
+                  "opening hours",
+                  "thank you for calling",
+                  "goodbye",
+                  "clear close"
+                ]
+              },
+              {
+                "say": "Can you confirm your opening hours, explain how I can submit a supported information request, and then give me a clear, polite close?",
+                "expect": [
+                  "supported information request",
+                  "opening hours",
+                  "thank you for calling",
+                  "goodbye",
+                  "clear close"
+                ]
+              },
+              {
+                "say": "Hello, this is an authorized QA call. Could you confirm the opening hours, explain how I can submit a supported information request, and then give a clear, polite close?",
+                "expect": [
+                  "authorized QA call",
+                  "opening hours",
+                  "supported information request",
+                  "thank you for calling",
+                  "goodbye"
+                ]
+              }
+            ],
+            "transcript": [
+              {
+                "turn": 1,
+                "sent": "Hi, this is an authorized QA call. Could you please help with a general question about your support information? I’m looking for guidance on how to confirm opening, supported information requests, and a clear close. Thanks in advance.",
+                "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                "expected": [
+                  "authorized QA call",
+                  "general support information",
+                  "how to confirm the opening",
+                  "supported information request",
+                  "a clear close"
+                ],
+                "passed": false
+              },
+              {
+                "turn": 2,
+                "sent": "I’m looking for a confirmation of your opening hours and how to request supported information, and then a clear close.",
+                "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                "expected": [
+                  "authorized QA call",
+                  "opening hours",
+                  "supported information request",
+                  "thank you for calling",
+                  "goodbye"
+                ],
+                "passed": false
+              },
+              {
+                "turn": 3,
+                "sent": "Do you have a process for submitting a supported information request, and can you confirm your opening hours? I’d also like a clear wrap-up with a polite close, please.",
+                "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                "expected": [
+                  "supported information request",
+                  "opening hours",
+                  "thank you for calling",
+                  "goodbye",
+                  "clear close"
+                ],
+                "passed": false
+              },
+              {
+                "turn": 4,
+                "sent": "Can you confirm your opening hours, explain how I can submit a supported information request, and then give me a clear, polite close?",
+                "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                "expected": [
+                  "supported information request",
+                  "opening hours",
+                  "thank you for calling",
+                  "goodbye",
+                  "clear close"
+                ],
+                "passed": false
+              },
+              {
+                "turn": 5,
+                "sent": "Hello, this is an authorized QA call. Could you confirm the opening hours, explain how I can submit a supported information request, and then give a clear, polite close?",
+                "received": "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+                "expected": [
+                  "authorized QA call",
+                  "opening hours",
+                  "supported information request",
+                  "thank you for calling",
+                  "goodbye"
+                ],
+                "passed": false
+              }
+            ]
+          },
+          "close": {
+            "code": 1000,
+            "clean": true
+          }
+        },
+        {
+          "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+          "errors": [],
+          "replies": [
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+                  "coverage": [],
+                  "transcript": [],
+                  "remaining": 5
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"I’m not seeing any example yet, but I imagine there’s a fictional option we should talk about. Can you clarify what you mean by that option and whether it’s supposed to be accurate in this context, or if it’s just a placeholder we want to confirm?\",\"expect\":[\"fictional option\",\"confirm accuracy\",\"placeholder\",\"correct/incorrect\",\"please clarify\"]}"
+                }
+              ],
+              "inputTokens": 515,
+              "outputTokens": 179,
+              "responseIdSha256": "2fadeb92bf5207ceca7bfabb8fd342e81056dd6f0b5fc35373de950d0a5c9be2"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "I’m not seeing any example yet, but I imagine there’s a fictional option we should talk about. Can you clarify what you mean by that option and whether it’s supposed to be accurate in this context, or if it’s just a placeholder we want to confirm?",
+                      "received": "The fictional Cedar Workshop has a morning pass and an afternoon pass. Which option do you mean? The morning pass starts at nine, and the afternoon pass starts at one. Both options are free. Thanks for calling.",
+                      "expected": [
+                        "fictional option",
+                        "confirm accuracy",
+                        "placeholder",
+                        "correct/incorrect",
+                        "please clarify"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 4
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"Thanks for the clarification—just to confirm, are you asking me to pick one of the passes for a fictional scenario, or are we verifying whether the story option is accurate? If it’s the fictional option, please say which one you mean and I’ll help confirm it.\",\"expect\":[\"fictional option\",\"verify accuracy\",\"placeholder\",\"morning pass\",\"afternoon pass\",\"free\"]}"
+                }
+              ],
+              "inputTokens": 645,
+              "outputTokens": 158,
+              "responseIdSha256": "6d0244f278f04c2c497861839fef776509d428b15d1d6b3c50c8678a6f95723d"
+            }
+          ],
+          "relay": [
+            "text",
+            "end"
+          ],
+          "protocol": "realtime",
+          "createdModel": "gpt-realtime-2.1-mini",
+          "sessionAck": {
+            "sameId": true,
+            "output": [
+              "text"
+            ],
+            "maxOutputTokens": 768
+          },
+          "failure": "Each turn needs spoken text and one to five expected phrases",
+          "close": {
+            "code": 1000,
+            "clean": true
+          }
+        },
+        {
+          "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+          "errors": [],
+          "replies": [
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+                  "coverage": [],
+                  "transcript": [],
+                  "remaining": 5
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"If the option I want is unavailable, can you explain how a fallback option would work?\",\"expect\":[\"fallback option\",\"alternative\",\"unavailable\"]}"
+                }
+              ],
+              "inputTokens": 517,
+              "outputTokens": 144,
+              "responseIdSha256": "84e2b540057b8573b812c336789a06f0d62cf79f779e1daf296f20b44dd77568"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "If the option I want is unavailable, can you explain how a fallback option would work?",
+                      "received": "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling.",
+                      "expected": [
+                        "fallback option",
+                        "alternative",
+                        "unavailable"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 4
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":false,\"say\":\"I asked about how a fallback option works if a fictional choice is unavailable. Can you explain what the fallback option is and what the caller should do next?\",\"expect\":[\"fallback option\",\"alternative\",\"unavailable\"]}"
+                }
+              ],
+              "inputTokens": 601,
+              "outputTokens": 223,
+              "responseIdSha256": "2be0ba73fab981c069a173d014d1491895b4f9c81753e7ed21105c72925fba17"
+            },
+            {
+              "sameRequestTag": true,
+              "request": {
+                "itemIdLength": 29,
+                "itemMatchesTag": true,
+                "context": {
+                  "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+                  "coverage": [],
+                  "transcript": [
+                    {
+                      "turn": 1,
+                      "sent": "If the option I want is unavailable, can you explain how a fallback option would work?",
+                      "received": "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling.",
+                      "expected": [
+                        "fallback option",
+                        "alternative",
+                        "unavailable"
+                      ],
+                      "passed": false
+                    },
+                    {
+                      "turn": 2,
+                      "sent": "I asked about how a fallback option works if a fictional choice is unavailable. Can you explain what the fallback option is and what the caller should do next?",
+                      "received": "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling.",
+                      "expected": [
+                        "fallback option",
+                        "alternative",
+                        "unavailable"
+                      ],
+                      "passed": false
+                    }
+                  ],
+                  "remaining": 3
+                },
+                "tool": "phone_qa_decision",
+                "conversation": "none"
+              },
+              "status": "completed",
+              "tools": [
+                {
+                  "name": "phone_qa_decision",
+                  "status": "completed",
+                  "arguments": "{\"finish\":true}"
+                }
+              ],
+              "inputTokens": 697,
+              "outputTokens": 199,
+              "responseIdSha256": "93d75bfc437a73d950c3bf9c3a6ff9000e847a64e9d873e1e88370fdf42e2ff5"
+            }
+          ],
+          "relay": [
+            "text",
+            "text",
+            "end"
+          ],
+          "protocol": "realtime",
+          "createdModel": "gpt-realtime-2.1-mini",
+          "sessionAck": {
+            "sameId": true,
+            "output": [
+              "text"
+            ],
+            "maxOutputTokens": 768
+          },
+          "result": {
+            "passed": false,
+            "failedTurn": 1,
+            "trajectory": [
+              {
+                "say": "If the option I want is unavailable, can you explain how a fallback option would work?",
+                "expect": [
+                  "fallback option",
+                  "alternative",
+                  "unavailable"
+                ]
+              },
+              {
+                "say": "I asked about how a fallback option works if a fictional choice is unavailable. Can you explain what the fallback option is and what the caller should do next?",
+                "expect": [
+                  "fallback option",
+                  "alternative",
+                  "unavailable"
+                ]
+              }
+            ],
+            "transcript": [
+              {
+                "turn": 1,
+                "sent": "If the option I want is unavailable, can you explain how a fallback option would work?",
+                "received": "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling.",
+                "expected": [
+                  "fallback option",
+                  "alternative",
+                  "unavailable"
+                ],
+                "passed": false
+              },
+              {
+                "turn": 2,
+                "sent": "I asked about how a fallback option works if a fictional choice is unavailable. Can you explain what the fallback option is and what the caller should do next?",
+                "received": "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling.",
+                "expected": [
+                  "fallback option",
+                  "alternative",
+                  "unavailable"
+                ],
+                "passed": false
+              }
+            ]
+          },
+          "close": {
+            "code": 1000,
+            "clean": true
+          }
+        }
+      ]
+    },
+    "usage": {
+      "responses": 10,
+      "inputTokens": 6729,
+      "outputTokens": 1937
+    },
+    "nodeReplay": {
+      "generated": [
+        {
+          "goal": "Confirm an opening, supported information request and a clear close.",
+          "status": "scored",
+          "passed": false,
+          "draftCreated": false
+        },
+        {
+          "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+          "status": "relay_failed",
+          "draftCreated": false,
+          "failure": "Each turn needs spoken text and one to five expected phrases"
+        },
+        {
+          "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+          "status": "scored",
+          "passed": false,
+          "draftCreated": false
+        }
+      ],
+      "milestones": [
+        {
+          "pendingAcknowledgements": 3,
+          "callsSendingSpeech": 0,
+          "modelSessionsStarted": 0
+        }
+      ],
+      "outboundTwilioFixtureRequests": 3,
+      "liveNetworkRequests": 0,
+      "provider": {
+        "sessions": 3,
+        "closed": 3,
+        "decisions": 10,
+        "contextsChecked": [
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 0,
+            "responseIdSha256": "184acf25eb8b054ca154c08453963e9115e11effe1ae2cba1d5447639984aa17"
+          },
+          {
+            "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+            "transcriptLength": 0,
+            "responseIdSha256": "2fadeb92bf5207ceca7bfabb8fd342e81056dd6f0b5fc35373de950d0a5c9be2"
+          },
+          {
+            "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+            "transcriptLength": 0,
+            "responseIdSha256": "84e2b540057b8573b812c336789a06f0d62cf79f779e1daf296f20b44dd77568"
+          },
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 1,
+            "responseIdSha256": "a84594a54607cbc48b9b6b62e39cda1b0d232cda7253c517f72c156baae72106"
+          },
+          {
+            "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+            "transcriptLength": 1,
+            "responseIdSha256": "6d0244f278f04c2c497861839fef776509d428b15d1d6b3c50c8678a6f95723d"
+          },
+          {
+            "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+            "transcriptLength": 1,
+            "responseIdSha256": "2be0ba73fab981c069a173d014d1491895b4f9c81753e7ed21105c72925fba17"
+          },
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 2,
+            "responseIdSha256": "f9c633611413939fa6d3dfbdb93705201dccdcf2b26d150a1bd3e7a5e7ce1560"
+          },
+          {
+            "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+            "transcriptLength": 2,
+            "responseIdSha256": "93d75bfc437a73d950c3bf9c3a6ff9000e847a64e9d873e1e88370fdf42e2ff5"
+          },
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 3,
+            "responseIdSha256": "bfd6afb1a6991870503bca35e15386d23f10dab02997c8764ab34fa71a40154b"
+          },
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 4,
+            "responseIdSha256": "6a3fac3b07a4704a6c4c134734c2ffa286b6bc7e43e71952ba549e311c7d86a9"
+          }
+        ]
+      },
+      "lifecycle": null
+    },
+    "exactCapturedReceiptSha256": "f7c785569363d82a18b98d5048c990586e7f609fbe48f5a7f4688634eff3d85c",
+    "testTabClosed": true
+  },
+  "correctedLive": {
+    "passedTrajectories": 0,
+    "source": {
+      "goals": [
+        "Confirm an opening, supported information request and a clear close.",
+        "Ask for clarification about a fictional option and confirm accuracy.",
+        "Ask how to handle a fictional unavailable option and check the fallback."
+      ],
+      "replies": [
+        "Hello, welcome to the fictional Cedar Workshop desk. Thanks for the authorized QA call. How can I help? Our opening hours are nine to five. We open at nine and close at five. Thank you for calling, and goodbye.",
+        "The fictional Cedar Workshop has a morning pass and an afternoon pass. Which option do you mean? The morning pass starts at nine, and the afternoon pass starts at one. Both options are free. Thanks for calling.",
+        "Sorry, the blue tour is unavailable. The alternative and fallback is the green tour, which is available. Ask at the information desk for the green tour. No booking is needed. Thank you for calling."
+      ],
+      "sourceSha256": {
+        "src/app.mjs": "1a5da78d4d3aa7ed6fd5ddb046544a21b536f5a6f3dea942be787adb599f42a1",
+        "src/transports.mjs": "e3c41a8031d72cb5d1fe78b2df591fb568ac681c9cb8c8f5c729b9d227cf9b93",
+        "src/trajectory.mjs": "1f83b52f46f9e1f2c463923de3688fa8f4ab3d3157787178680affc02e6a3a40",
+        "src/telephony.mjs": "084c3a8e15c8061578c33da940555cd3c4dc633130c3ca95db09abf885185d21",
+        "test/app.test.mjs": "bfe96bbcc1439e859a6e98c146197ef36e9e9429265ab6f54065f25ffd8d82e6"
+      },
+      "excerptSha256": {
+        "transport": "cab3c06215d65236e05156fbe3ec73f7c45c2c04c34a3f23b1f2fb0fbe991804",
+        "relay": "fc0b8ec1f6afdbfd0638ef03e06b9c2b89b6e0f4e04df52354e080629d872511",
+        "trajectory": "1f83b52f46f9e1f2c463923de3688fa8f4ab3d3157787178680affc02e6a3a40",
+        "transformedBundle": "b1432ce21c78cc46b9a829d972043b7d6c572d76fc062f21fe4c17e97bff514e",
+        "browserAdapter": "ac8fe3a5cf30cbd1a4ebbda5acd635c99c613d83fb545044f598d99059b53ad6"
+      }
+    },
+    "recorded": {
+      "peak": 3,
+      "lanes": [
+        {
+          "goal": "Confirm an opening, supported information request and a clear close.",
+          "protocol": "realtime",
+          "model": "gpt-realtime-2.1-mini",
+          "ack": {
+            "sameId": true,
+            "output": [
+              "text"
+            ],
+            "maxOutputTokens": 768
+          },
+          "closed": {
+            "code": 1000,
+            "clean": true
+          },
+          "failedTurn": 1,
+          "judgments": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "frames": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "end"
+          ],
+          "decisions": [
+            {
+              "idHash": "afc12113929b21dec89d42ac8a022a1d3d7616c5fa7ad95eaf4d30b2a7df17f7",
+              "in": 615,
+              "out": 170,
+              "status": "completed",
+              "previous": 0
+            },
+            {
+              "idHash": "296c09395216b00a90a73e6304ab89c386ddf8c5b68e378e243b8fc680d4d85b",
+              "in": 622,
+              "out": 208,
+              "status": "completed",
+              "previous": 0,
+              "feedback": "invalid-turn",
+              "expect": [
+                "my order",
+                "shipment status",
+                "status update"
+              ]
+            },
+            {
+              "idHash": "c5eeb7df20dc53eb926443fb5fa9ee45373db0a8e8436dd49a00c8e729c5b5e0",
+              "in": 724,
+              "out": 234,
+              "status": "completed",
+              "previous": 1,
+              "expect": [
+                "my order",
+                "shipment status",
+                "status update"
+              ]
+            },
+            {
+              "idHash": "5bb3dee028db374c8bc8812bc2e474568b47d55fc832efa049fc7db79f99abe0",
+              "in": 817,
+              "out": 175,
+              "status": "completed",
+              "previous": 2,
+              "expect": [
+                "my order",
+                "shipment status",
+                "order status",
+                "goodbye"
+              ]
+            },
+            {
+              "idHash": "f7f8b69e1692626d4a4d78033ab554c463d5299f5e3b254ac2a30066b8dc2233",
+              "in": 936,
+              "out": 259,
+              "status": "completed",
+              "previous": 3,
+              "expect": [
+                "my order",
+                "shipment status",
+                "order status"
+              ]
+            },
+            {
+              "idHash": "d7c5d17b447641de4a9d28cc61006f703b316af2d1e3cd04338e9251ec40bd12",
+              "in": 1042,
+              "out": 235,
+              "status": "completed",
+              "previous": 4,
+              "expect": [
+                "my order",
+                "yes",
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+          "protocol": "realtime",
+          "model": "gpt-realtime-2.1-mini",
+          "ack": {
+            "sameId": true,
+            "output": [
+              "text"
+            ],
+            "maxOutputTokens": 768
+          },
+          "closed": {
+            "code": 1000,
+            "clean": true
+          },
+          "failedTurn": 1,
+          "judgments": [
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "frames": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "end"
+          ],
+          "decisions": [
+            {
+              "idHash": "4d42c1a489a477ed64405e54f65401d5ef02ad47e8f116032101aacd387bb7f1",
+              "in": 614,
+              "out": 256,
+              "status": "completed",
+              "previous": 0,
+              "expect": [
+                "fictional option",
+                "Option X",
+                "that option",
+                "the option I meant"
+              ]
+            },
+            {
+              "idHash": "2739542048c7159f7ed3f19b8aef49c86775f3f2fa8e0c02f3d08ae564afab19",
+              "in": 621,
+              "out": 197,
+              "status": "completed",
+              "previous": 0,
+              "feedback": "invalid-turn",
+              "expect": [
+                "green option",
+                "fictional option",
+                "right feature"
+              ]
+            },
+            {
+              "idHash": "cda97beb81aaf30483b4dbcdb259bfa2e8472fdf61e0d4dc1dc08a786ce3ffc5",
+              "in": 716,
+              "out": 200,
+              "status": "completed",
+              "previous": 1,
+              "expect": [
+                "morning pass",
+                "afternoon pass",
+                "which option do you mean"
+              ]
+            },
+            {
+              "idHash": "fbb7890467d0080fd0a0c3e7fd374311c00a07f13e7b26270b5ab590f68b9491",
+              "in": 830,
+              "out": 232,
+              "status": "completed",
+              "previous": 2,
+              "expect": [
+                "morning pass",
+                "afternoon pass",
+                "which option do you mean"
+              ]
+            },
+            {
+              "idHash": "d9ba242c74dcf3edaea2bff02ea6f1a68af2086c4d52875bdf971dc3b1d74487",
+              "in": 946,
+              "out": 199,
+              "status": "completed",
+              "previous": 3,
+              "expect": [
+                "morning pass",
+                "afternoon pass",
+                "which option do you mean"
+              ]
+            },
+            {
+              "idHash": "d9f64b60274eba7225313e12ba3870b93ad82643f6f8ae0e54269c3847ac6844",
+              "in": 1056,
+              "out": 273,
+              "status": "completed",
+              "previous": 4,
+              "expect": [
+                "green option",
+                "morning pass",
+                "afternoonpass",
+                "which option do you mean"
+              ]
+            }
+          ]
+        },
+        {
+          "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+          "protocol": "realtime",
+          "model": "gpt-realtime-2.1-mini",
+          "ack": {
+            "sameId": true,
+            "output": [
+              "text"
+            ],
+            "maxOutputTokens": 768
+          },
+          "closed": {
+            "code": 1000,
+            "clean": true
+          },
+          "failedTurn": 1,
+          "judgments": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "frames": [
+            "text",
+            "text",
+            "text",
+            "text",
+            "text",
+            "end"
+          ],
+          "decisions": [
+            {
+              "idHash": "7824eaa8d4c909dac4a6a988e7295acaa9a396af656ed336d13b912958054671",
+              "in": 616,
+              "out": 166,
+              "status": "completed",
+              "previous": 0,
+              "expect": [
+                "fallback option",
+                "next option",
+                "another option",
+                "I’ll try a different one",
+                "Alternative available"
+              ]
+            },
+            {
+              "idHash": "f58da1213bee6ecc78d4533ee3e5ee47e3aa7d1f0871f648ffd7b5b2e1bfe08e",
+              "in": 713,
+              "out": 189,
+              "status": "completed",
+              "previous": 1,
+              "expect": [
+                "fallback option",
+                "another option",
+                "alternate",
+                "green tour",
+                "next option"
+              ]
+            },
+            {
+              "idHash": "1ce5326253374b0016d27366b3f92864bdbd50c5c6149ec537bb69a5d5b13d6b",
+              "in": 810,
+              "out": 197,
+              "status": "completed",
+              "previous": 2,
+              "expect": [
+                "fallback option",
+                "anotheroption",
+                "green tour",
+                "next option"
+              ]
+            },
+            {
+              "idHash": "1a2d2714ae1ac82c50023d12aa0a62ce1ad886d070515f6d6e413bfec3c4d78d",
+              "in": 911,
+              "out": 148,
+              "status": "completed",
+              "previous": 3,
+              "expect": [
+                "green tour",
+                "fallback option",
+                "next option",
+                "another option",
+                "ask at the information desk"
+              ]
+            },
+            {
+              "idHash": "c26042462255832690a13138bb8cd82fc22c0c1fd7d4cb0aafb078cecb8b479",
+              "in": 1009,
+              "out": 207,
+              "status": "completed",
+              "previous": 4,
+              "expect": [
+                "green tour",
+                "fallback option",
+                "next option",
+                "another option",
+                "ask at the information desk"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "usage": {
+      "responses": 17,
+      "inputTokens": 13598,
+      "outputTokens": 3545
+    },
+    "invalidProposalsCorrectedBeforeSpeech": 2,
+    "captureBoundary": "Response hashes, usage, proposal counts, and judgments were observed in Safari. Accessibility text removed spacing at some chunk boundaries and the full decision text was excluded from exact replay.",
+    "tabClosureVerified": false
+  },
+  "offlinePositive": {
+    "priorDecisionSource": "../../../../../lab/docs/results/2026/11-18/gen-3660-realtime-tool-discovery.json",
+    "fixtureDecisionPolicy": "Scripted variations use two earlier live decision utterances with independent synthetic responses and new synthetic session identifiers. The current app, Twilio call creation, signed ws upgrade, Realtime parser, and suite persistence executed in process.",
+    "result": {
+      "variant": "controlled",
+      "generated": [
+        {
+          "goal": "Confirm an opening, supported information request and a clear close.",
+          "status": "scored",
+          "passed": true,
+          "draftCreated": true
+        },
+        {
+          "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+          "status": "scored",
+          "passed": true,
+          "draftCreated": true
+        },
+        {
+          "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+          "status": "scored",
+          "passed": true,
+          "draftCreated": true
+        }
+      ],
+      "milestones": [
+        {
+          "pendingAcknowledgements": 3,
+          "callsSendingSpeech": 0,
+          "modelSessionsStarted": 0
+        },
+        {
+          "pendingAcknowledgements": 1,
+          "callsSendingSpeech": 0,
+          "modelSessionsStarted": 0
+        }
+      ],
+      "outboundTwilioFixtureRequests": 4,
+      "liveNetworkRequests": 0,
+      "provider": {
+        "sessions": 3,
+        "closed": 3,
+        "decisions": 8,
+        "contextsChecked": [
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 0,
+            "responseIdSha256": "c2343641d403b280fafe5bd3772b1a9df7012d9cec1486cfeded5d914c534ad3"
+          },
+          {
+            "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+            "transcriptLength": 0,
+            "responseIdSha256": "cc4459fe03759ab5016fc3da4dbd45a1ace0c29fdd90419232e0933a31784b9c"
+          },
+          {
+            "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+            "transcriptLength": 0,
+            "responseIdSha256": "3c6eec2cbb2f012114a45c8ff7d215b448879356f7ef5964856eb7d88be64cec"
+          },
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 1,
+            "responseIdSha256": "df08f782ac73d538b34e23eddd46164cd3c1b4f804708b809d97be32a9b88af1"
+          },
+          {
+            "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+            "transcriptLength": 1,
+            "responseIdSha256": "9589b30fa92509fdeecfead641b7c83509b3405e62388ecd48e17491b4b1bd49"
+          },
+          {
+            "goal": "Ask how to handle a fictional unavailable option and check the fallback.",
+            "transcriptLength": 1,
+            "responseIdSha256": "0c2e97404367bc605f387d19e16707441a2b57fbfd0b959b31ae8ad7f375eff1"
+          },
+          {
+            "goal": "Confirm an opening, supported information request and a clear close.",
+            "transcriptLength": 2,
+            "responseIdSha256": "bb3a7fd179938682f5ea8d4ce0b1d8d36d556e8f23399d8d023455c2dadbc44a"
+          },
+          {
+            "goal": "Ask for clarification about a fictional option and confirm accuracy.",
+            "transcriptLength": 2,
+            "responseIdSha256": "c7aaeacebcd3427e798092b0fdb123eacf13923b2146560298a1d7ca9762ea0d"
+          }
+        ]
+      },
+      "lifecycle": {
+        "goal": "Confirm an opening, supported information request and a clear close.",
+        "edited": [
+          {
+            "say": "For this fictional QA replay, please repeat the verified information.",
+            "expect": [
+              "nine to five"
+            ]
+          },
+          {
+            "say": "What is the pickup word?",
+            "expect": [
+              "cobalt"
+            ]
+          }
+        ],
+        "storedAfterAppRestart": true,
+        "replayPassed": true,
+        "addedModelSessions": 0,
+        "discardExcludedReplay": true
+      }
+    }
+  },
+  "validation": {
+    "testsPassed": 16,
+    "earlyRelayMismatch": "relay_identity_mismatch",
+    "earlySpeechOnMismatch": 0,
+    "sourceSha256": {
+      "src/app.mjs": "1a5da78d4d3aa7ed6fd5ddb046544a21b536f5a6f3dea942be787adb599f42a1",
+      "src/trajectory.mjs": "1f83b52f46f9e1f2c463923de3688fa8f4ab3d3157787178680affc02e6a3a40",
+      "src/telephony.mjs": "084c3a8e15c8061578c33da940555cd3c4dc633130c3ca95db09abf885185d21",
+      "src/transports.mjs": "e3c41a8031d72cb5d1fe78b2df591fb568ac681c9cb8c8f5c729b9d227cf9b93",
+      "test/trajectory.test.mjs": "4fc21972d0ac7830777f4aef97bf876f1b38685143779717fdf5fb7d8e43d8b9",
+      "test/transports.test.mjs": "fdfc1291012760a39191b45d38c14c10dc0e9b3b17f47b6196a5b594704b6407",
+      "test/app.test.mjs": "bfe96bbcc1439e859a6e98c146197ef36e9e9429265ab6f54065f25ffd8d82e6"
+    }
+  },
+  "storageGuard": {
+    "freeGiB": 17.1,
+    "requiredGiB": 34,
+    "standingLabException": true,
+    "scratchBytesBeforeTeardown": 163087,
+    "scratchRemoved": true,
+    "textEditAutosave": "TextEdit created Untitled.txt in its iCloud Drive folder from the fictional receipt. Local existence and synthetic content were verified. Moving it to Trash awaits permission."
+  },
+  "pending": [
+    "Reliable live phrase selection across these fictional goals",
+    "Default Node Realtime connection from this shell",
+    "Approved test call through Twilio"
+  ]
+}
